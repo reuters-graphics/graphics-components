@@ -31,6 +31,8 @@
     id?: string;
     /** Add extra classes to target with custom CSS */
     class?: string;
+    /** Set to true for embeds. Adds an `embedded` class to `.headline-container` to target with CSS. */
+    embedded?: boolean;
     /**
      * Custom function that returns an author page URL.
      */
@@ -47,6 +49,7 @@
     updateTime = '',
     id = '',
     class: cls = '',
+    embedded = false,
     getAuthorPage,
   }: Props = $props();
 
@@ -63,28 +66,34 @@
   });
 </script>
 
-<Block {id} class="headline-container fmt-7 fmb-6 {cls}" width="normal">
-  <header class="headline">
-    <div class="title">
-      {#if section}
-        <p
-          class="section-title mb-0 font-subhed text-xs text-secondary font-bold uppercase whitespace-nowrap tracking-wider"
-        >
-          {#if sectionUrl}
-            <a class="no-underline !text-secondary" href={sectionUrl}
-              >{section}</a
-            >
-          {:else}
-            {section}
-          {/if}
-        </p>
-      {/if}
-      {#if hed}
-        <h1 class="fmt-1 fmb-3 {hedClass}">
-          {hed}
-        </h1>
-      {/if}
-    </div>
-    <Byline {authors} {publishTime} {updateTime} {getAuthorPage} />
-  </header>
-</Block>
+<div class="headline-wrapper" style="display:contents;">
+  <Block
+    {id}
+    class="headline-container fmt-7 fmb-6 {embedded ? 'embedded' : ''} {cls}"
+    width="normal"
+  >
+    <header class="headline">
+      <div class="title">
+        {#if section}
+          <p
+            class="section-title mb-0 font-subhed text-xs text-secondary font-bold uppercase whitespace-nowrap tracking-wider"
+          >
+            {#if sectionUrl}
+              <a class="no-underline !text-secondary" href={sectionUrl}
+                >{section}</a
+              >
+            {:else}
+              {section}
+            {/if}
+          </p>
+        {/if}
+        {#if hed}
+          <h1 class="fmt-1 fmb-3 {hedClass}">
+            {hed}
+          </h1>
+        {/if}
+      </div>
+      <Byline {authors} {publishTime} {updateTime} {getAuthorPage} />
+    </header>
+  </Block>
+</div>

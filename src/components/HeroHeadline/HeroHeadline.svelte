@@ -132,6 +132,7 @@
           {hedSize}
           {hed}
           {dek}
+          {embedded}
         />
 
         <div class="graphic-container">
@@ -170,6 +171,7 @@
             {hedSize}
             {hed}
             {dek}
+            {embedded}
           />
         </PaddingReset>
         <div class="graphic-container">
@@ -220,7 +222,7 @@
       position: relative;
     }
 
-    :global(.background-hero .headline) {
+    :global(.background-hero .headline-container) {
       z-index: 1;
       display: flex;
       align-items: center;

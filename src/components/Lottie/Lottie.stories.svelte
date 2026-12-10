@@ -106,7 +106,7 @@
       position="center center"
       backgroundColour="rgba(0, 0, 0)"
     >
-      <div class="headline-container">
+      <div class="lottie-headline">
         <Theme base="dark">
           <Headline
             hed="Headline"
@@ -144,7 +144,7 @@
     }
   }
 
-  .headline-container {
+  .lottie-headline {
     width: 100%;
     height: 100%;
     position: absolute;

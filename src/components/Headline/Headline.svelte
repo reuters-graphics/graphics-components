@@ -34,6 +34,8 @@
     updateTime?: string;
     /** Width of the headline: normal, wide, wider, widest */
     width?: 'normal' | 'wide' | 'wider' | 'widest';
+    /** Set to true for embeds. Adds an `embedded` class to `.headline-container` to target with CSS. */
+    embedded?: boolean;
     /**
      * Custom function that returns an author page URL.
      */
@@ -64,6 +66,7 @@
     publishTime = '',
     updateTime = '',
     width = 'normal',
+    embedded = false,
     getAuthorPage,
     crown,
     byline,
@@ -94,8 +97,13 @@
 </script>
 
 <div class="headline-wrapper" style="display:contents;">
-  <Block {width} class="headline text-center fmt-7 fmb-6 {cls}">
-    <header class="relative">
+  <Block
+    {width}
+    class="headline-container text-center fmt-7 fmb-6 {embedded ? 'embedded' : (
+      ''
+    )} {cls}"
+  >
+    <header class="headline relative">
       {#if crown}
         <div class="crown-container">
           <!-- Crown snippet -->
