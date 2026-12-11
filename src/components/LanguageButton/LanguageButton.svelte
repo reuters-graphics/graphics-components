@@ -60,15 +60,13 @@
 </script>
 
 <div class="language-button">
-  <a data-sveltekit-reload href={handleLocale()}
-    ><button
-      id="translate-button"
-      class="text-sm"
-      lang={locale === translationLocale ? 'en' : translationLocale}
-      >{locale === translationLocale ? 'Read in English' : (
-        buttonOptions.label
-      )}</button
-    ></a
+  <a
+    data-sveltekit-reload
+    href={handleLocale()}
+    id="translate-button"
+    class="text-sm inline-block leading-tighter no-underline"
+    lang={locale === translationLocale ? 'en' : translationLocale}
+    >{locale === translationLocale ? 'Read in English' : buttonOptions.label}</a
   >
 </div>
 
