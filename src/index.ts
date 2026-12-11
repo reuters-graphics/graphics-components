@@ -15,6 +15,7 @@ export { default as ArcDatawrapperColumns } from './components/ArcCluster/ArcDat
 export { default as ArcHeader } from './components/ArcCluster/ArcHeader.svelte';
 export { default as ArcKicker } from './components/ArcCluster/ArcKicker.svelte';
 export { default as ArcFonts } from './components/ArcCluster/ArcFonts.svelte';
+export { default as ArcRendering } from './components/ArcRendering/ArcRendering.svelte';
 export { default as Article } from './components/Article/Article.svelte';
 export { default as BlogPost } from './components/BlogPost/BlogPost.svelte';
 export { default as BlogTOC } from './components/BlogTOC/BlogTOC.svelte';
