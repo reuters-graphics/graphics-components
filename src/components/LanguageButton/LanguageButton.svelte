@@ -82,11 +82,14 @@
       text-decoration-color: var(--tr-light-grey);
       z-index: 10;
       position: relative;
-      transition: color 0.25s ease;
+      transition:
+        color 0.25s ease,
+        text-decoration-color 0.25s ease;
     }
 
     #translate-button:hover {
       color: var(--theme-colour-text-primary);
+      text-decoration-color: var(--theme-colour-text-secondary);
     }
   }
 </style>
