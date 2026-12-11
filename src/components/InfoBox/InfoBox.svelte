@@ -79,6 +79,7 @@
   let expanded = $state(false);
   const instanceId = $props.id();
   const bodyId = `infobox-body-${instanceId}`;
+  const headerId = `infobox-header-${instanceId}`;
   const canCollapse = $derived(
     !body &&
       text !== undefined &&
@@ -90,19 +91,22 @@
   );
 </script>
 
-<aside class="infobox {theme}">
+<aside
+  class="infobox {theme}"
+  aria-labelledby={header || title ? headerId : undefined}
+>
   <Block
     {width}
     {id}
     class="{cls} fmy-5 fpx-6 fpy-5 border border-solid rounded"
   >
     {#if header}
-      <div class="header fmb-2">
+      <div class="header fmb-2" id={headerId}>
         <!-- Custom header content -->
         {@render header()}
       </div>
     {:else if title}
-      <div class="header fmb-2">
+      <div class="header fmb-2" id={headerId}>
         <Markdown source={title} />
       </div>
     {/if}
