@@ -6,9 +6,7 @@ import * as LanguageButtonStories from './LanguageButton.stories.svelte';
 
 # LanguageButton
 
-The `LanguageButton` component creates a button that switches between an article written in English and another language.
-
-> 💡**NOTE:** If a translated embed page does not exist, add `LanguageButton` conditionally so it only renders when `embedded` is `false`. This prevents a toggle button from appearing on the English embed page.
+The `LanguageButton` component creates a link that switches between an article written in English and another language.
 
 ```svelte
 <script>
@@ -21,7 +19,19 @@ The `LanguageButton` component creates a button that switches between an article
   // Additionally, pass `locale = 'en'` as a prop
   let { embedded = false, locale = 'en' }: Props = $props();
 </script>
+```
 
+If a translated embed page does not exist, add `LanguageButton` conditionally so it only renders when `embedded` is `false`. This prevents a toggle button from appearing on the English embed page.
+
+```svelte
+{#if !embedded}
+  <LanguageButton {locale} {resolve} />
+{/if}
+```
+
+For graphics kit: If a translated embed page exists at `pages/embeds/{locale}/page/+page.svelte`, pass the `embedded` prop to `LanguageButton` so it links to the correct URLs for the main article and the embed page.
+
+```svelte
 <!-- Pass `embedded` to `LanguageButton` if the embed page is translated -->
 <LanguageButton {locale} {embedded} {resolve} />
 ```
@@ -60,13 +70,13 @@ By default, the toggle button will switch between English and Spanish, and the `
 
 ## Styling
 
-Use global CSS to style the toggle button. The container div has the class `language-button` and the nested button has an id of `translate-button`.
+Use global CSS to style the toggle button. The container div has the class `language-button` and the link inside it has an id of `translate-button`.
 
 ```scss
 :global(div.language-button) {
   /* Custom styles for the container div */
 
-    button#translate-button {
+    #translate-button {
         /* Custom styles for the toggle button */
     }
 }

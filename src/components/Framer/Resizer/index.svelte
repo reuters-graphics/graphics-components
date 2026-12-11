@@ -105,6 +105,7 @@
     </div>
     <button
       class="icon left"
+      aria-label="Narrower preview"
       disabled={$width === minWidth}
       onclick={decrement}
       onfocus={onFocus}
@@ -119,6 +120,7 @@
         class="handle"
         tabindex="0"
         role="button"
+        aria-label="Resize preview"
         style="left: calc({offset * 100}% - 5px);"
         onmousedown={start}
         onfocus={onFocus}
@@ -127,6 +129,7 @@
     </div>
     <button
       class="icon right"
+      aria-label="Wider preview"
       disabled={$width === maxWidth}
       onclick={increment}
       onfocus={onFocus}

@@ -10,7 +10,6 @@
   import Block from '../Block/Block.svelte';
   import PaddingReset from '../PaddingReset/PaddingReset.svelte';
   import type { ContainerWidth } from '../@types/global';
-  import { random4 } from '../../utils/';
 
   interface Props {
     /** Width of the chart within the text well. Options: wide, wider, widest, fluid */
@@ -65,9 +64,11 @@
      * Optional snippet for a custom caption.
      */
     caption?: Snippet;
-    /** Custom ARIA label language to label the component. */
+    /** Custom ARIA label language to label the slider. */
     ariaLabel?: string;
   }
+
+  const uid = $props.id();
 
   let {
     width = 'normal',
@@ -83,7 +84,7 @@
     handleMargin = 20,
     keyPressStep = 0.05,
     offset = 0.5,
-    id = 'before-after-' + random4() + random4(),
+    id = `before-after-${uid}`,
     beforeOverlay,
     afterOverlay,
     caption,
@@ -207,13 +208,13 @@
 {#if beforeSrc && beforeAlt && afterSrc && afterAlt}
   <Block {width} {id} class="photo before-after fmy-6 {cls}">
     <div style="height: {containerHeight}px;" bind:clientWidth={containerWidth}>
-      <button
+      <!-- svelte-ignore a11y_no_static_element_interactions -->
+      <div
         style={figStyle}
         class="before-after-container relative overflow-hidden my-0 mx-auto"
         ontouchstart={start}
         onmousedown={start}
         bind:this={figure}
-        aria-label={ariaLabel}
       >
         <img
           bind:this={img}
@@ -259,6 +260,9 @@
         <div
           tabindex="0"
           role="slider"
+          aria-label={ariaLabel}
+          aria-valuemin={0}
+          aria-valuemax={100}
           aria-valuenow={Math.round(offset * 100)}
           class="handle"
           style="left: calc({offset *
@@ -269,14 +273,14 @@
           <div class="arrow-left"></div>
           <div class="arrow-right"></div>
         </div>
-      </button>
+      </div>
     </div>
     {#if caption}
       <PaddingReset containerIsFluid={width === 'fluid'}>
-        <aside class="before-after-caption mx-auto" id={`${id}-caption`}>
+        <div class="before-after-caption mx-auto" id={`${id}-caption`}>
           <!-- Caption for image credits -->
           {@render caption()}
-        </aside>
+        </div>
       </PaddingReset>
     {/if}
   </Block>
@@ -285,7 +289,7 @@
 <style lang="scss">
   @use '../../scss/mixins' as mixins;
 
-  button.before-after-container {
+  div.before-after-container {
     box-sizing: content-box;
     text-align: inherit;
 

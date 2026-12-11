@@ -143,7 +143,6 @@
           {:else if img}
             <GraphicBlock
               {width}
-              role="img"
               class="my-0"
               textWidth="normal"
               {notes}
@@ -237,10 +236,6 @@
       @media (max-width: 690px) {
         padding: 0 15px;
       }
-    }
-
-    :global(aside p) {
-      @include mixins.body-caption;
     }
 
     :global(.background-hero video) {
