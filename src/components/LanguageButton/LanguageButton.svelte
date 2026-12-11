@@ -64,7 +64,7 @@
     data-sveltekit-reload
     href={handleLocale()}
     id="translate-button"
-    class="text-sm inline-block leading-tighter no-underline"
+    class="text-sm inline-block leading-tighter"
     lang={locale === translationLocale ? 'en' : translationLocale}
     >{locale === translationLocale ? 'Read in English' : buttonOptions.label}</a
   >
@@ -76,25 +76,17 @@
     justify-content: center;
 
     #translate-button {
-      position: absolute;
       font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.06rem;
       font-size: var(--theme-font-size-xs);
-      color: rgb(91 101 101);
+      color: var(--theme-colour-text-secondary);
+      text-decoration-color: var(--tr-light-grey);
       z-index: 10;
-      cursor: pointer;
       position: relative;
-      background: none;
-      border: none;
       transition: color 0.25s ease;
-      text-decoration: underline;
-      text-decoration-color: #afafaf;
     }
 
     #translate-button:hover {
-      color: #333333;
-      text-decoration: underline;
+      color: var(--theme-colour-text-primary);
     }
   }
 </style>
