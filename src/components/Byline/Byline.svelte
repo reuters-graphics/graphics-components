@@ -85,7 +85,7 @@
 </script>
 
 <Block {id} class="byline-container {alignmentClass} {cls}" width="normal">
-  <aside class="article-metadata font-subhed">
+  <div class="article-metadata font-subhed">
     <div class="byline body-caption fmb-1">
       {#if byline}
         <!-- Custom byline -->
@@ -156,7 +156,7 @@
         </div>
       {/if}
     </div>
-  </aside>
+  </div>
 </Block>
 
 <style lang="scss">
