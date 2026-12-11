@@ -64,7 +64,7 @@
     ><button
       id="translate-button"
       class="text-sm"
-      aria-label="Toggle article language"
+      lang={locale === translationLocale ? 'en' : translationLocale}
       >{locale === translationLocale ? 'Read in English' : (
         buttonOptions.label
       )}</button
