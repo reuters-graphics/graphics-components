@@ -80,9 +80,9 @@
     description="Description for your video"
   >
     {#snippet notes()}
-      <aside>
+      <div class="graphic-notes">
         <p class="notes">Custom-styled notes for the video.</p>
-      </aside>
+      </div>
     {/snippet}
   </Video>
 </Story>

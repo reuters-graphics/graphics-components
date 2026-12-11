@@ -53,7 +53,7 @@
      */
     description?: string;
     /**
-     * ARIA [label](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-label) for the block
+     * ARIA [label](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-label) for the graphic. Only needed when there's no `title`, which otherwise names the graphic.
      */
     ariaLabel?: string;
     /**
@@ -73,61 +73,73 @@
     textWidth = 'normal',
     title,
     description,
-    ariaLabel = 'chart',
+    ariaLabel,
     ariaDescription,
   }: Props = $props();
+
+  const titleId = $props.id();
 </script>
 
 <div class="container">
-  <Block {id} {snap} {role} {width} {ariaLabel} class="graphic fmy-6 {cls}">
-    <!-- Check if `title` is a snippet -->
-    {#if typeof title === 'string'}
-      <PaddingReset containerIsFluid={width === 'fluid'}>
-        <TextBlock width={textWidth}>
-          <h3>{title}</h3>
-          {#if description}
-            <Markdown source={description} />
+  <Block {id} {snap} {role} {width} class="graphic fmy-6 {cls}">
+    <figure
+      class="m-0"
+      aria-labelledby={title ? titleId : undefined}
+      aria-label={title ? undefined : ariaLabel}
+    >
+      <!-- Check if `title` is a snippet -->
+      {#if typeof title === 'string'}
+        <figcaption class="fmy-0">
+          <PaddingReset containerIsFluid={width === 'fluid'}>
+            <TextBlock width={textWidth}>
+              <div class="graphic-title h3" id={titleId}>{title}</div>
+              {#if description}
+                <Markdown source={description} />
+              {/if}
+            </TextBlock>
+          </PaddingReset>
+        </figcaption>
+      {:else if title}
+        <figcaption class="fmy-0" id={titleId}>
+          <PaddingReset containerIsFluid={width === 'fluid'}>
+            <TextBlock width={textWidth}>
+              <!-- Custom title snippet -->
+              {@render title()}
+            </TextBlock>
+          </PaddingReset>
+        </figcaption>
+      {/if}
+      <AriaHidden hidden={!!ariaDescription}>
+        <!-- Graphic content -->
+        {@render children()}
+      </AriaHidden>
+      {#if ariaDescription}
+        <div class="visually-hidden">
+          {#if typeof ariaDescription === 'string'}
+            <Markdown source={ariaDescription} />
+          {:else}
+            <!-- Custom ARIA snippet -->
+            {@render ariaDescription()}
           {/if}
-        </TextBlock>
-      </PaddingReset>
-    {:else if title}
-      <PaddingReset containerIsFluid={width === 'fluid'}>
-        <TextBlock width={textWidth}>
-          <!-- Custom title snippet -->
-          {@render title()}
-        </TextBlock>
-      </PaddingReset>
-    {/if}
-    <AriaHidden hidden={!!ariaDescription}>
-      <!-- Graphic content -->
-      {@render children()}
-    </AriaHidden>
-    {#if ariaDescription}
-      <div class="visually-hidden">
-        {#if typeof ariaDescription === 'string'}
-          <Markdown source={ariaDescription} />
-        {:else}
-          <!-- Custom ARIA snippet -->
-          {@render ariaDescription()}
-        {/if}
-      </div>
-    {/if}
-    {#if typeof notes === 'string'}
-      <PaddingReset containerIsFluid={width === 'fluid'}>
-        <TextBlock width={textWidth}>
-          <aside>
-            <Markdown source={notes} />
-          </aside>
-        </TextBlock>
-      </PaddingReset>
-    {:else if notes}
-      <PaddingReset containerIsFluid={width === 'fluid'}>
-        <TextBlock width={textWidth}>
-          <!-- Custom notes content -->
-          {@render notes()}
-        </TextBlock>
-      </PaddingReset>
-    {/if}
+        </div>
+      {/if}
+      {#if typeof notes === 'string'}
+        <PaddingReset containerIsFluid={width === 'fluid'}>
+          <TextBlock width={textWidth}>
+            <div class="graphic-notes">
+              <Markdown source={notes} />
+            </div>
+          </TextBlock>
+        </PaddingReset>
+      {:else if notes}
+        <PaddingReset containerIsFluid={width === 'fluid'}>
+          <TextBlock width={textWidth}>
+            <!-- Custom notes content -->
+            {@render notes()}
+          </TextBlock>
+        </PaddingReset>
+      {/if}
+    </figure>
   </Block>
 </div>
 
@@ -144,7 +156,7 @@
     }
 
     // Caption and Sources
-    :global(.article-block.graphic aside p) {
+    :global(.article-block.graphic .graphic-notes p) {
       @include mixins.body-caption;
       @include mixins.fmy-1;
     }
