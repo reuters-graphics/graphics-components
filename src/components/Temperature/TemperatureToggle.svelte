@@ -63,7 +63,7 @@
 
     cursor: pointer;
     font-size: 14px;
-    color: #999;
+    color: var(--tr-medium-grey);
   }
 
   .temperature-toggle:focus-visible {
