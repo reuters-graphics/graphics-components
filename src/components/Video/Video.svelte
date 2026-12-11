@@ -156,6 +156,9 @@
 {#snippet controls()}
   <button
     class="controls"
+    aria-label={resetCondition ? 'Replay video'
+    : paused ? 'Play video'
+    : 'Pause video'}
     onclick={() => {
       paused = !paused;
       clickedOnPauseBtn = paused === true; // so video doesn't autoplay when coming into view again if paused previously
@@ -212,8 +215,8 @@
   {width}
   class="video {cls}"
 >
+  <!-- svelte-ignore a11y_no_static_element_interactions -->
   <div
-    role="figure"
     onmouseover={() => {
       interactiveControlsOpacity = controlsOpacityMax;
     }}
