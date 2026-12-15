@@ -60,15 +60,13 @@
 </script>
 
 <div class="language-button">
-  <a data-sveltekit-reload href={handleLocale()}
-    ><button
-      id="translate-button"
-      class="text-sm"
-      aria-label="Toggle article language"
-      >{locale === translationLocale ? 'Read in English' : (
-        buttonOptions.label
-      )}</button
-    ></a
+  <a
+    data-sveltekit-reload
+    href={handleLocale()}
+    id="translate-button"
+    class="text-sm inline-block leading-tighter"
+    lang={locale === translationLocale ? 'en' : translationLocale}
+    >{locale === translationLocale ? 'Read in English' : buttonOptions.label}</a
   >
 </div>
 
@@ -78,27 +76,20 @@
     justify-content: center;
 
     #translate-button {
-      position: absolute;
       font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.06rem;
       font-size: var(--theme-font-size-xs);
-      background-color: #d3e1e1;
-      color: rgb(91 101 101);
-      padding: 2px 12px;
-      border-radius: 4px;
+      color: var(--theme-colour-text-secondary);
+      text-decoration-color: var(--tr-light-grey);
       z-index: 10;
-      cursor: pointer;
       position: relative;
-      border: none;
       transition:
-        background-color 0.25s ease,
-        color 0.25s ease;
+        color 0.25s ease,
+        text-decoration-color 0.25s ease;
     }
 
     #translate-button:hover {
-      background-color: #889d9b;
-      color: #ebf7f7;
+      color: var(--theme-colour-text-primary);
+      text-decoration-color: var(--theme-colour-text-secondary);
     }
   }
 </style>

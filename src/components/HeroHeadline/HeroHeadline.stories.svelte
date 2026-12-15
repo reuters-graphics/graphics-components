@@ -97,7 +97,6 @@
   >
     <GraphicBlock
       width="widest"
-      role="figure"
       class="my-0"
       ariaDescription="Earthquake impact map"
     >
@@ -201,7 +200,6 @@
   >
     <GraphicBlock
       width="widest"
-      role="figure"
       class="my-0"
       ariaDescription="Earthquake impact map"
       notes="Source: Satellite image from Google, Maxar Technologies, CNES/Airbus, Landsat/Copernicus"

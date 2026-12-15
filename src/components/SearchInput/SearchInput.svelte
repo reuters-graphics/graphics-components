@@ -43,16 +43,15 @@
     bind:value
     {oninput}
   />
-  <div
-    class="search--x absolute"
-    role="button"
-    tabindex="0"
+  <button
+    type="button"
+    class="search--x absolute border-0 m-0 p-0 bg-transparent text-left"
     class:invisible={!active}
+    aria-label="Clear search"
     onclick={clear}
-    onkeyup={clear}
   >
     <X />
-  </div>
+  </button>
 </div>
 
 <style lang="scss">

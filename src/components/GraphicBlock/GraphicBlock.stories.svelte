@@ -56,9 +56,9 @@
     {/snippet}
 
     {#snippet notes()}
-      <aside>
+      <div class="graphic-notes">
         <p><strong>Note:</strong> Data current as of Aug. 2, 2022.</p>
-      </aside>
+      </div>
     {/snippet}
   </GraphicBlock>
 </Story>

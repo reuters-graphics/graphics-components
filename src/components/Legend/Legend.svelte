@@ -808,14 +808,7 @@
     return mode;
   });
 
-  const headingId = $derived(
-    title ?
-      `legend-${title
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/^-|-$/g, '')}`
-    : null
-  );
+  const headingId = $props.id();
 
   const legendState = $derived.by(() =>
     buildLegendState({
@@ -850,11 +843,11 @@
     class:is-diverging={validatedMode === 'diverging'}
     class:is-categorical={validatedMode === 'categorical'}
     class:is-proportional={validatedMode === 'proportional-symbols'}
-    aria-labelledby={headingId}
+    aria-labelledby={title ? headingId : undefined}
   >
     {#if title}
       <div class="legend-heading">
-        <h3 class="legend-title" id={headingId}>{title}</h3>
+        <div class="legend-title" id={headingId}>{title}</div>
         {#if subtitle}
           <div class="legend-subtitle">{subtitle}</div>
         {/if}
@@ -862,7 +855,7 @@
     {/if}
 
     {#if validatedMode === 'threshold'}
-      <div class="threshold-legend" aria-label={title || 'Threshold legend'}>
+      <div class="threshold-legend">
         <div class="threshold-bar" aria-hidden="true">
           {#each thresholdState.entries as segment (segment.key)}
             <span
@@ -883,7 +876,7 @@
     {/if}
 
     {#if validatedMode === 'continuous'}
-      <div class="continuous-legend" aria-label={title || 'Continuous legend'}>
+      <div class="continuous-legend">
         <div
           class="continuous-bar"
           style:background-image={continuousState.gradient}
@@ -905,7 +898,7 @@
     {/if}
 
     {#if validatedMode === 'diverging'}
-      <div class="diverging-legend" aria-label={title || 'Diverging legend'}>
+      <div class="diverging-legend">
         <div class="diverging-bar" aria-hidden="true">
           {#each divergingState.entries as segment (segment.key)}
             <span
@@ -930,10 +923,7 @@
     {/if}
 
     {#if validatedMode === 'categorical'}
-      <div
-        class="categorical-legend"
-        aria-label={title || 'Categorical legend'}
-      >
+      <div class="categorical-legend">
         {#each categoricalState.entries as item (item.key)}
           <div class="categorical-item">
             <span
@@ -958,10 +948,7 @@
     {/if}
 
     {#if validatedMode === 'proportional-symbols'}
-      <div
-        class="proportional-legend"
-        aria-label={title || 'Proportional symbol legend'}
-      >
+      <div class="proportional-legend">
         <svg
           class="proportional-chart"
           viewBox={`0 0 ${proportionalState.chartWidth} ${proportionalState.chartHeight}`}
@@ -1030,7 +1017,7 @@
     text-align: left;
     color: var(--theme-colour-text-primary);
     // Rendered inside a `GraphicBlock`, which owns the spacing above the
-    // legend; zero the heading's default top margin so it doesn't add to it.
+    // legend; zero the title's default top margin so it doesn't add to it.
     margin-top: 0;
     margin-bottom: 0;
   }

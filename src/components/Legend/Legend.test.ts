@@ -19,7 +19,8 @@ describe('Legend component', () => {
     });
 
     expect(body).toContain('is-threshold');
-    expect(body).toContain('id="legend-temperature"');
+    const labelledBy = body.match(/aria-labelledby="([^"]+)"/)?.[1];
+    expect(body).toContain(`id="${labelledBy}">Temperature<`);
     expect(body).toContain('Daily high');
     expect(body).toContain('threshold-segment');
     expect(body).toContain('0°');
