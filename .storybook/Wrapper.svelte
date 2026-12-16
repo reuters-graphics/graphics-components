@@ -10,10 +10,8 @@
   export let base = 'light';
 </script>
 
-<div id="reuters-graphics-svelte-app">
-  <Theme {base}>
-    <Article>
-      <slot />
-    </Article>
-  </Theme>
-</div>
+<Theme {base}>
+  <Article>
+    <slot />
+  </Article>
+</Theme>

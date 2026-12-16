@@ -1,14 +1,4 @@
 @use './syntax.scss';
-@use '../src/scss/reset/normalize' as normalize;
-@use '../src/scss/reset/main' as reset;
-@use '../src/scss/reset/typography' as typography;
-
-// MDX docs prose isn't inside Theme, so give it the same element styles.
-:where(.sbdocs-content) {
-  @include normalize.scoped-styles;
-  @include reset.scoped-styles;
-  @include typography.scoped-styles;
-}
 
 body {
   font-family: 'Nunito Sans', Helvetica, Arial, sans-serif;

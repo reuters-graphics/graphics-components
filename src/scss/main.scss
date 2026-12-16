@@ -6,28 +6,10 @@
  * Copyright 2023 Reuters Graphics Style Guide
  */
 
-// Font faces stay at the stylesheet root
-@use 'fonts/font-faces' as font-faces;
-
-@use 'reset/normalize' as normalize;
+// Base style rules
 @use 'reset/main' as reset;
-@use 'reset/typography' as typography;
-
-// Class-based utilities
-@use 'token-classes' as *;
-
-// Colour palette
+@use 'fonts/font-faces' as font-faces;
 @use 'colours/main' as colours;
 
-// Root styles: html, body and the Theme root itself
-@include normalize.root-styles;
-@include reset.root-styles;
-@include typography.root-styles;
-
-// Element styles, scoped to Theme so they don't touch the host page.
-// :where() adds no specificity, so component and client styles still win.
-:where(.theme) {
-  @include normalize.scoped-styles;
-  @include reset.scoped-styles;
-  @include typography.scoped-styles;
-}
+// Token classes
+@use 'token-classes' as *;
