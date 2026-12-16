@@ -1,5 +1,45 @@
 # @reuters-graphics/graphics-components
 
+## 4.18.0
+
+### Minor Changes
+
+- 7aef23a: Normalise the HTML structure of `SiteHeadline`, `Headline` and `HeroHeadline` so they share `.headline-wrapper > .headline-container > header.headline`. In `Headline` and `HeroHeadline`, the `class` prop and block margins now sit on `.headline-container`, and `.headline` moves to the inner `header`. Update custom selectors such as `.my-hero.headline` to `.my-hero.headline-container`.
+
+  Add an `embedded` prop to `Headline` and `SiteHeadline` that adds an `embedded` class to `.headline-container`, so embed pages can target it with CSS, e.g. `.headline-container.embedded { margin-top: 0; }`. `HeroHeadline` passes its `embedded` prop through to its headline.
+
+## 4.17.0
+
+### Minor Changes
+
+- 5fe0041: Add a reusable MapStatusOverlay for loading and error messages over maps.
+
+### Patch Changes
+
+- 49e2ffd: Add a map composition example with a loading overlay, legend, and locator inset.
+
+## 4.16.0
+
+### Minor Changes
+
+- 9481e20: Add a reusable expand/collapse button and collapsible text with section subheads to InfoBox. Expose static margin Sass mixins for applying spacing tokens within component styles.
+
+## 4.15.0
+
+### Minor Changes
+
+- ed3e8ed: Add LoadingLogo and LoadingDots for shared loading presentation. LoadingLogo
+  provides a slow-turning Kinesis mark in block and inline sizes, with an optional
+  visible label. LoadingDots provides three gently lifting periods for compact
+  placements. Both include descriptive screen-reader messages, optional parent-owned
+  announcements, colour controls, and static presentation for reduced motion.
+
+## 4.14.1
+
+### Patch Changes
+
+- 494ce1d: Export `setTileMapContext` so custom map wrappers can provide context to TileMap child components.
+
 ## 4.14.0
 
 ### Minor Changes

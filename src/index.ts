@@ -31,6 +31,7 @@ export { default as DatawrapperChart } from './components/DatawrapperChart/Dataw
 export { default as DocumentCloud } from './components/DocumentCloud/DocumentCloud.svelte';
 export { default as EmbedMetadata } from './components/EmbedMetadata/EmbedMetadata.svelte';
 export { default as EmbedPreviewerLink } from './components/EmbedPreviewerLink/EmbedPreviewerLink.svelte';
+export { default as ExpandCollapseButton } from './components/ExpandCollapseButton/ExpandCollapseButton.svelte';
 export { default as FaqBox } from './components/FaqBox/FaqBox.svelte';
 export type { FaqItem } from './components/FaqBox/types';
 export { default as FeaturePhoto } from './components/FeaturePhoto/FeaturePhoto.svelte';
@@ -46,6 +47,9 @@ export { default as EndNotes } from './components/EndNotes/EndNotes.svelte';
 export { default as InfoBox } from './components/InfoBox/InfoBox.svelte';
 export { default as InlineAd } from './components/AdSlot/InlineAd.svelte';
 export { default as KinesisLogo } from './components/KinesisLogo/KinesisLogo.svelte';
+export { default as LoadingLogo } from './components/LoadingLogo/LoadingLogo.svelte';
+export { default as LoadingDots } from './components/LoadingDots/LoadingDots.svelte';
+export { default as MapStatusOverlay } from './components/MapStatusOverlay/MapStatusOverlay.svelte';
 export { default as LanguageButton } from './components/LanguageButton/LanguageButton.svelte';
 export { default as LeaderboardAd } from './components/AdSlot/LeaderboardAd.svelte';
 export { default as Legend } from './components/Legend/Legend.svelte';
@@ -56,6 +60,7 @@ export { default as TileMap } from './components/TileMap/TileMap.svelte';
 export { default as TileMapLayer } from './components/TileMap/TileMapLayer.svelte';
 export {
   getTileMapContext,
+  setTileMapContext,
   type TileMapContext,
 } from './components/TileMap/context';
 export type { TileMapMapOptions } from './components/TileMap/options';

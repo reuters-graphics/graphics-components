@@ -11,9 +11,13 @@ The `Headline` component creates headlines in the legacy Reuters Graphics style,
 ```svelte
 <script>
   import { Headline } from '@reuters-graphics/graphics-components';
+
+  let { embedded = false } = $props(); // 👈 If using in the graphics kit...
 </script>
 
+<!-- `embedded` adds an `embedded` class for embed-only CSS, e.g. `.headline-container.embedded { margin-top: 0; }` -->
 <Headline
+  {embedded}
   hed="Reuters Graphics Interactive"
   dek="The beginning of a beautiful page"
   section="World News"

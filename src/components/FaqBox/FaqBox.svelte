@@ -45,12 +45,13 @@
 
   // Guard against malformed rows and decide whether to render at all.
   const items = $derived(normalizeFaqItems(faq));
+  const titleId = $props.id();
 </script>
 
 {#if items.length}
-  <aside class="faqbox">
+  <aside class="faqbox" aria-labelledby={title ? titleId : undefined}>
     <Block {width} {id} class="{cls} faq-block">
-      <h3 class="faq-title">{title}</h3>
+      <h2 class="faq-title" id={titleId}>{title}</h2>
       <div class="faq-list">
         <!--
           Native <details>/<summary> disclosures are keyboard- and

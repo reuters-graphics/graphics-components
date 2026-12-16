@@ -84,6 +84,7 @@
   let intersecting = $state(false);
   let container: HTMLElement;
   const intersectable = typeof IntersectionObserver !== 'undefined';
+  const captionId = $props.id();
 
   onMount(() => {
     if (!lazy) return;
@@ -112,7 +113,7 @@
 <Block {width} class="photo fmy-6 {cls}" {id}>
   <figure
     bind:this={container}
-    aria-label="media"
+    aria-labelledby={caption ? captionId : undefined}
     class="w-full flex flex-col relative"
   >
     {#if !lazy || (intersectable && intersecting)}
@@ -120,17 +121,17 @@
     {:else}
       <div class="placeholder w-full" style={`height: ${height}px;`}></div>
     {/if}
-    {#if caption}
-      <PaddingReset containerIsFluid={width === 'fluid'}>
-        <Block width={textWidth} class="notes w-full fmy-0">
-          <figcaption>
-            {caption}
-          </figcaption>
-        </Block>
-      </PaddingReset>
-    {/if}
     {#if !altText}
       <div class="alt-warning absolute text-xxs py-1 px-2">altText</div>
+    {/if}
+    {#if caption}
+      <figcaption class="w-full" id={captionId}>
+        <PaddingReset containerIsFluid={width === 'fluid'}>
+          <Block width={textWidth} class="notes w-full fmy-0">
+            {caption}
+          </Block>
+        </PaddingReset>
+      </figcaption>
     {/if}
   </figure>
 </Block>

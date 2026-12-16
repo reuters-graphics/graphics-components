@@ -97,7 +97,6 @@
   >
     <GraphicBlock
       width="widest"
-      role="figure"
       class="my-0"
       ariaDescription="Earthquake impact map"
     >
@@ -123,7 +122,7 @@
         --heroHeight: 200svh;
       }
 
-      .custom-hero.headline {
+      .custom-hero.headline-container {
         // Adjust vertical positioning
         align-items: flex-end !important;
 
@@ -169,7 +168,7 @@
   <style lang="scss">
     .hero-wrapper {
       --heroHeight: calc(100svh - 60px);
-      .video-hero.headline {
+      .video-hero.headline-container {
         header {
           // Adjust vertical position as offset from default center
           top: calc(50svh - 250px);
@@ -201,7 +200,6 @@
   >
     <GraphicBlock
       width="widest"
-      role="figure"
       class="my-0"
       ariaDescription="Earthquake impact map"
       notes="Source: Satellite image from Google, Maxar Technologies, CNES/Airbus, Landsat/Copernicus"

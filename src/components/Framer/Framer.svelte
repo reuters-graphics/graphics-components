@@ -60,7 +60,8 @@
       'frame-parent',
       /^http/.test(activeEmbed) ? activeEmbed : (
         urljoin(window.location.origin, activeEmbed, { trailingSlash: true })
-      )
+      ),
+      { title: `Preview of ${activeEmbed}` }
     );
   };
 
@@ -144,7 +145,7 @@
 </div>
 
 <div id="home-link">
-  <a rel="external" href="./../">
+  <a rel="external" href="./../" aria-label="Back to page">
     <Fa icon={faDesktop} />
   </a>
 </div>

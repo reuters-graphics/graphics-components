@@ -13,9 +13,13 @@ Styles for this headline are intentionally restricted. It is meant to serve as a
 ```svelte
 <script>
   import { SiteHeadline } from '@reuters-graphics/graphics-components';
+
+  let { embedded = false } = $props(); // 👈 If using in the graphics kit...
 </script>
 
+<!-- `embedded` adds an `embedded` class for embed-only CSS, e.g. `.headline-container.embedded { margin-top: 0; }` -->
 <SiteHeadline
+  {embedded}
   hed="Ukraine makes suprising gains in swift counteroffensive"
   authors={[
     'Dea Bankova',

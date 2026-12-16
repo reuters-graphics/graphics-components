@@ -53,7 +53,7 @@
       <span class="visually-hidden">Previous page</span>
     </div></button
   >
-  <div class="label fmx-2" aria-label="page {pageNumber}" aria-current="page">
+  <div class="label fmx-2" aria-current="page">
     <div class="records body-caption mt-1.5">
       {minRow}-{maxRow} of {intcomma(n)}
     </div>

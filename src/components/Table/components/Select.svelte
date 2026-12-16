@@ -16,6 +16,8 @@
 
   let { label = '', options = [], onselect }: Props = $props();
 
+  const selectId = $props.id();
+
   function input(event: Event) {
     const value = (event.target as HTMLInputElement).value;
 
@@ -24,10 +26,11 @@
 </script>
 
 <div class="select relative inline-flex">
+  <label class="visually-hidden" for={selectId}>Filter {label}</label>
   <select
     class="select--input body-caption fpx-2"
     name="select--input"
-    id="select--input"
+    id={selectId}
     oninput={input}
   >
     {#each options as obj}

@@ -95,6 +95,8 @@
     class: cls = '',
   }: Props<Record<string, unknown>> = $props();
 
+  const titleId = $props.id();
+
   /** Set truncate, filtering and pagination configuration */
   let showAll = $state(false);
   let pageNumber = $state(1);
@@ -164,7 +166,7 @@
     {#if title || dek || searchable || filterList}
       <div class="table--header w-full">
         {#if title}
-          <h3 class="table--header--title">{@html title}</h3>
+          <div class="table--header--title h3" id={titleId}>{@html title}</div>
         {/if}
         {#if dek}
           <p class="table--header--dek body-note">{@html dek}</p>
@@ -192,6 +194,7 @@
     <div class="table w-full">
       <table
         class="w-full"
+        aria-labelledby={title ? titleId : undefined}
         class:paginated
         class:truncated={truncated &&
           !showAll &&

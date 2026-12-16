@@ -9,7 +9,6 @@
   import { Markdown } from '@reuters-graphics/svelte-markdown';
 
   // Utils
-  import { random4 } from '../../utils';
   import { groupRows, generateDefaultLayouts } from './utils';
 
   // Types
@@ -46,11 +45,13 @@
     textWidth: ContainerWidth;
   }
 
+  const uid = $props.id();
+
   let {
     images,
     layouts,
     gap = 15,
-    id = 'photopack-' + random4() + random4(),
+    id = `photopack-${uid}`,
     class: cls = '',
     width = 'normal',
     textWidth = 'normal',
@@ -98,7 +99,9 @@
         {#each row as img, i}
           <figure
             class="relative m-0 p-0 flex-1"
-            aria-labelledby="{id}-figure-{ri}-{i}"
+            aria-labelledby={img.caption ?
+              `${id}-figure-${ri}-${i}`
+            : undefined}
           >
             <img
               class="m-0 w-full h-full object-cover"

@@ -60,7 +60,7 @@
   style:border-bottom={borderBottom}
 >
   <div class="logo-container">
-    <a href={homeLink}>
+    <a href={homeLink} aria-label="Reuters Graphics home">
       <ReutersGraphicsLogo {...{ ...logoProps, ...{ width: '100%' } }} />
     </a>
   </div>
