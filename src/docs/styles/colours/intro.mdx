@@ -5,20 +5,60 @@ import { parameters } from '../../utils/docsPage.js';
 
 # Working with colours
 
-Colour palettes are provided as [CSS variables](https://developer.mozilla.org/en-US/docs/Web/CSS/--*) you can use in your own styles. Some are included by default, others can be imported in your global stylesheet and then used.
+The colour palettes come as [CSS variables](https://developer.mozilla.org/en-US/docs/Web/CSS/--*) and as JavaScript values. They are grouped by what they're for:
+
+- **[Default](?path=/docs/styles-colours-default--docs)**: the categorical palette and greys. These ship by default.
+- **[Sequential](?path=/docs/styles-colours-sequential--docs)** and **[diverging](?path=/docs/styles-colours-diverging--docs)**: palettes for visualising quantities and change.
+- **[Thematic](?path=/docs/styles-colours-thematic--docs)**: palettes for particular subjects, such as U.S. politics and maps, and brand colours.
+- **[Primary](?path=/docs/styles-colours-primary--docs)**: raw colour scales, like the ones in Tailwind CSS.
+
+See them at work in real charts and maps on the [colour demo page](https://graphics.thomsonreuters.com/testfiles/2026/o96NvTQkPV/).
+
+## Using colours
+
+Every palette other than the default is its own import, so a page only carries what it uses.
+
+**CSS**
 
 ```scss
 /* global.scss */
+@use '@reuters-graphics/graphics-components/scss/colours/sequential-blue';
 @use '@reuters-graphics/graphics-components/scss/colours/primary/blue';
 
-p {
-  color: var(--grey-400); // Included by default
+.bar {
+  fill: var(--gfx-rust); // Default, no import needed
+}
+
+.bar.low {
+  fill: var(--gfx-blue-200); // Sequential blue
 }
 
 p.blue-bg {
   color: white;
-  background-colour: var(--blue-600); // Imported palette
+  background-color: var(--blue-600); // Primary blue
 }
 ```
 
-For charts and maps, use the [Reuters Graphics palette](?path=/docs/styles-colours-default--docs). Its categorical colours and greys are included by default.
+**JavaScript**
+
+```javascript
+import {
+  categorical,
+  sequentialBlue,
+} from '@reuters-graphics/graphics-components/colours';
+import { scaleOrdinal, scaleQuantize } from 'd3-scale';
+
+const colour = scaleOrdinal(categorical);
+const shade = scaleQuantize([0, 100], sequentialBlue);
+```
+
+## Downloads
+
+Every palette in one file for design tools, with each colour named after its CSS variable.
+
+| File                                                                                                                                                  | Use it for                                                                                                                                                                                                                                               |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| <a href="https://graphics.thomsonreuters.com/style-assets/swatches/v1/reuters-graphics.ase" style={{ whiteSpace: "nowrap" }}>reuters-graphics.ase</a> | Colour swatches for Illustrator, Photoshop and InDesign, one group per palette. In Illustrator and InDesign, load it from the Swatches panel's **Swatch Libraries › Other Library…**. In Photoshop, use **Import Swatches…** in the Swatches panel menu. |
+| <a href="https://graphics.thomsonreuters.com/style-assets/swatches/v1/reuters-graphics.ai" style={{ whiteSpace: "nowrap" }}>reuters-graphics.ai</a>   | Illustrator swatch library with every colour group and the six map [patterns](?path=/docs/styles-colours-patterns--docs) as pattern swatches. Load it from the Swatches panel's **Swatch Libraries › Other Library…**.                                   |
+| <a href="https://graphics.thomsonreuters.com/style-assets/swatches/v1/reuters-graphics.xml" style={{ whiteSpace: "nowrap" }}>reuters-graphics.xml</a> | QGIS style with the sequential and diverging scales as colour ramps, the categorical and grey palettes, and the map patterns as fill symbols. Load it from **Settings › Style Manager › Import/Export › Import Items**.                                  |
+| <a href="https://graphics.thomsonreuters.com/style-assets/swatches/v1/reuters-graphics.gpl" style={{ whiteSpace: "nowrap" }}>reuters-graphics.gpl</a> | QGIS colour palette of every colour. Load it from **Settings › Options › Colors** with the import button.                                                                                                                                                |

@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
 
 import ImportSnippet from './ImportSnippet';
+import { paletteId } from './PaletteIndex';
+import { extractCssColourVariables } from '../../utils/parseCss';
 import { Unstyled } from '@storybook/addon-docs/blocks';
 // @ts-ignore scss
 import classes from './styles.module.scss';
@@ -45,13 +47,20 @@ const Cell = (props) => {
           <Copyable {...copyProps}>{props.children}</Copyable>
         </span>
       </div>
-    : props.children.map((css) => (
-        <div key={css}>
-          <Copyable {...copyProps} wrap>
-            {css}
-          </Copyable>
-        </div>
-      ));
+    : [
+        ...props.children.map((css) => (
+          <div key={css}>
+            <Copyable {...copyProps} wrap>
+              {css}
+            </Copyable>
+          </div>
+        )),
+        props.note && (
+          <div key="note" className={classes.note}>
+            {props.note}
+          </div>
+        ),
+      ];
 };
 
 const TD = (props) => (
@@ -78,11 +87,24 @@ const CopyTable = ({
   included = false,
   partial,
   js,
+  alsoIn,
+  notes = {},
 }) => {
   const header = ['Colour', 'CSS variable'];
+  const aliases = Object.fromEntries(extractCssColourVariables(alsoIn));
+  const rows = body.map(([hex, css]) => [
+    hex,
+    [...css, ...(aliases[hex] ?? [])],
+  ]);
   return (
     <Unstyled>
-      <div className={classes.title}>{title}</div>
+      <div
+        className={classes.title}
+        id={title ? paletteId(title) : undefined}
+        tabIndex={-1}
+      >
+        {title}
+      </div>
       <ImportSnippet included={included} partial={partial} js={js} />
       <table className={classes.table}>
         <thead>
@@ -93,8 +115,12 @@ const CopyTable = ({
           </tr>
         </thead>
         <tbody>
-          {body.map((b, i) => (
-            <TR {...{ title, header, body, copyable, mdnLink }} key={i}>
+          {rows.map((b, i) => (
+            <TR
+              {...{ title, header, body: rows, copyable, mdnLink }}
+              note={notes[b[0]]}
+              key={i}
+            >
               {b}
             </TR>
           ))}

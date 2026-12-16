@@ -46,21 +46,10 @@ Each pattern carries a grey and a white ink, so the same pattern works over ligh
         <strong>{p.label}</strong>
         <br />
         <code>--{p.id}</code>
-        <br />
-        <span style={{ fontSize: 13, opacity: 0.75 }}>{p.role}</span>
       </div>
     </div>
   ))}
 </div>
-
-| Pattern       | CSS variable                 | Job                                                             |
-| ------------- | ---------------------------- | --------------------------------------------------------------- |
-| Hatch         | `--gfx-hatch-pattern`        | Disputed or contested territory.                                |
-| Dots          | `--gfx-dots-pattern`         | Provisional or partial data.                                    |
-| Cross-hatch   | `--gfx-cross-pattern`        | No data, where a blank shape would read as zero.                |
-| Reverse hatch | `--gfx-hatch-back-pattern`   | Excluded from the analysis, or not applicable.                  |
-| Sparse hatch  | `--gfx-sparse-hatch-pattern` | Projected or forecast. Also the forecast tail of an area chart. |
-| Sparse dots   | `--gfx-sparse-dots-pattern`  | Estimated or modelled rather than measured.                     |
 
 ## On HTML elements
 
@@ -128,4 +117,4 @@ The `patterns` export lists each pattern's `id`, `label` and `role`, for buildin
 import { patterns } from '@reuters-graphics/graphics-components/colours';
 ```
 
-For Illustrator, the patterns are also available as an SVG on the [Adobe swatches](?path=/docs/styles-colours-adobe-swatches--docs) page.
+For Illustrator and QGIS, download the patterns from the [colours intro](?path=/docs/styles-colours-intro--docs).

@@ -1,6 +1,9 @@
-// Reuters Graphics palettes as hex arrays, for d3 scales, canvas and Datawrapper.
+// Every colour palette as JS values, for d3 scales, canvas and Datawrapper.
 // Each palette is a separate export so bundlers keep only the ones you import.
 // The same values ship as CSS variables in `scss/colours`.
+
+export * from './primary.js';
+export * from './thematic.js';
 
 /** Categorical series colours, in order: rust, blue, teal, plum, green, yellow. Included in CSS by default as `--gfx-*`. */
 export const categorical = [
@@ -179,33 +182,6 @@ export const divergingTealYellow = [
   '#4e3e18',
 ] as const;
 
-/** Map colours: label inks, base-map and area fills, emphasis colours and highlights. CSS: `colours/maps`. */
-export const mappingDw = {
-  labelPrimary: '#212223',
-  labelSecondary: '#878787',
-  labelWater: '#4e75ad',
-  fillLand: '#ebebe8',
-  fillWater: '#d7dded',
-  fillGreen: '#cdd8c8',
-  fillNeutral: '#d5d5d5',
-  fillPrimary: '#eeb49d',
-  emphasisPrimary: '#d0381e',
-  emphasisSecondary: '#8914a2',
-  highlightLight: '#ffca05',
-  highlightDark: '#7b3f71',
-} as const;
-
-/** U.S. election colours. CSS: `colours/us-politics`. */
-export const usPolitics = {
-  repWin: '#d02a41',
-  repFlip: '#7c000f',
-  demWin: '#1c7cb3',
-  demFlip: '#004c7f',
-  indWin: '#60c160',
-  indFlip: '#008000',
-  tie: '#f7d131',
-} as const;
-
 /** The two inks in every pattern: the grey ramp's `#404040` and white. */
 export const patternInks = { dark: greys[5], light: greys[0] } as const;
 
@@ -344,9 +320,10 @@ export const patternTile = (p: PatternDef) => {
  * Hidden by size rather than `display: none`, which stops some browsers
  * resolving patterns inside it.
  */
-export const patternDefs = `<svg width='0' height='0' aria-hidden='true' focusable='false' style='position:absolute;overflow:hidden'><defs>${patterns
-  .map((p) => {
-    const s = num(tileSize(p));
-    return `<pattern id='${p.id}' width='${s}' height='${s}' patternUnits='userSpaceOnUse'>${tileBody(p)}</pattern>`;
-  })
-  .join('')}</defs></svg>`;
+export const patternDefs = /* @__PURE__ */ (() =>
+  `<svg width='0' height='0' aria-hidden='true' focusable='false' style='position:absolute;overflow:hidden'><defs>${patterns
+    .map((p) => {
+      const s = num(tileSize(p));
+      return `<pattern id='${p.id}' width='${s}' height='${s}' patternUnits='userSpaceOnUse'>${tileBody(p)}</pattern>`;
+    })
+    .join('')}</defs></svg>`)();

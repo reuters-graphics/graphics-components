@@ -125,6 +125,6 @@ describe('Legend component', () => {
 
     expect(body).toContain('legend-no-data-item');
     expect(body).toContain('Not available');
-    expect(body).toContain('var(--grey-200)');
+    expect(body).toContain('var(--gfx-grey-100)');
   });
 });

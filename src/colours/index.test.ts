@@ -1,16 +1,23 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { describe, it, expect } from 'vitest';
 import * as palettes from './index';
+import * as primary from './primary';
+import * as thematic from './thematic';
 
 const dir = new URL('../scss/colours/', import.meta.url);
 const read = (file: string) =>
   [
-    ...readFileSync(new URL(`_${file}.scss`, dir), 'utf8').matchAll(
-      /(--gfx-[\w-]+):\s*([^;]+);/g
-    ),
+    ...readFileSync(
+      new URL(`${file.replace(/[^/]+$/, (name) => `_${name}`)}.scss`, dir),
+      'utf8'
+    ).matchAll(/(--[\w-]+):\s*([^;]+);/g),
   ].map((m) => [m[1], m[2]]);
 
-const kebab = (s: string) => s.replace(/([A-Z])/g, '-$1').toLowerCase();
+const kebab = (s: string) =>
+  s
+    .replace(/([A-Z])/g, '-$1')
+    .replace(/([a-z])(\d)/g, '$1-$2')
+    .toLowerCase();
 const steps = (prefix: string, ramp: readonly string[], first = 1) =>
   ramp.map((hex, i) => [`${prefix}-${(i + first) * 100}`, hex]);
 
@@ -23,14 +30,21 @@ const luminance = (hex: string) =>
 const {
   categorical,
   greys,
-  mappingDw,
-  usPolitics,
   patterns,
   patternInks,
   patternTile,
   patternDefs,
-  ...ramps
+  ...rest
 } = palettes;
+const ramps = Object.fromEntries(
+  Object.entries(rest).filter(([n]) => !(n in primary) && !(n in thematic))
+) as Record<string, readonly string[]>;
+const thematicPrefixes: Record<keyof typeof thematic, string> = {
+  tr: 'tr',
+  maps: 'gfx-map',
+  usPolitics: 'gfx-us',
+  nord: 'nord',
+};
 const sequential = Object.entries(ramps).filter(([n]) =>
   n.startsWith('sequential')
 );
@@ -60,11 +74,21 @@ const expected: Record<string, string[][]> = {
       steps(`--gfx-div-${kebab(name).replace('diverging-', '')}`, ramp, -4),
     ])
   ),
-  maps: Object.entries(mappingDw).map(([k, v]) => [`--gfx-map-${kebab(k)}`, v]),
-  'us-politics': Object.entries(usPolitics).map(([k, v]) => [
-    `--gfx-us-${kebab(k)}`,
-    v,
-  ]),
+  ...Object.fromEntries(
+    Object.entries(primary).map(([name, scale]) => [
+      `primary/${name}`,
+      Object.entries(scale).map(([step, v]) => [`--${name}-${step}`, v]),
+    ])
+  ),
+  ...Object.fromEntries(
+    Object.entries(thematic).map(([name, colours]) => [
+      `thematic/${kebab(name)}`,
+      Object.entries(colours).map(([k, v]) => [
+        `--${thematicPrefixes[name as keyof typeof thematic]}-${kebab(k)}`,
+        v,
+      ]),
+    ])
+  ),
   patterns: patterns.map((p) => [
     `--${p.id}`,
     `url("data:image/svg+xml,${patternTile(p).replace(/#/g, '%23').replace(/</g, '%3C').replace(/>/g, '%3E')}")`,
@@ -76,16 +100,20 @@ describe('Reuters Graphics palettes', () => {
     expect(Object.keys(ramps).length).toBe(
       sequential.length + diverging.length
     );
-    const files = readdirSync(dir)
-      .filter((f) => f.endsWith('.scss'))
-      .filter((f) => readFileSync(new URL(f, dir), 'utf8').includes('--gfx-'))
-      .map((f) => f.replace(/^_|\.scss$/g, ''));
+    const files = ['', 'primary/', 'thematic/'].flatMap((sub) =>
+      readdirSync(new URL(sub, dir))
+        .filter((f) => f.endsWith('.scss'))
+        .filter((f) =>
+          /--[\w-]+:/.test(readFileSync(new URL(sub + f, dir), 'utf8'))
+        )
+        .map((f) => sub + f.replace(/^_|\.scss$/g, ''))
+    );
     expect(files.sort()).toEqual(Object.keys(expected).sort());
   });
 
   for (const [file, tokens] of Object.entries(expected)) {
-    it(`keeps _${file}.scss in step with the JS export`, () => {
-      expect(read(file)).toEqual(tokens);
+    it(`keeps ${file}.scss in step with the JS export`, () => {
+      expect(read(file).sort()).toEqual(tokens.sort());
     });
   }
 
@@ -126,8 +154,8 @@ describe('Reuters Graphics palettes', () => {
       ...categorical,
       ...greys,
       ...Object.values(ramps).flat(),
-      ...Object.values(mappingDw),
-      ...Object.values(usPolitics),
+      ...Object.values(thematic.maps),
+      ...Object.values(thematic.usPolitics),
     ];
     for (const fill of fills) {
       const best = Math.max(

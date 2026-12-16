@@ -1,10 +1,35 @@
 import { Meta } from '@storybook/addon-docs/blocks';
 import { parameters } from '../../utils/docsPage.js';
 import CopyColourTable from '../../docs-components/CopyColourTable/Table.jsx';
+import PaletteIndex from '../../docs-components/CopyColourTable/PaletteIndex.jsx';
 import { extractCssColourVariables } from '../../utils/parseCss';
 import blueRust from '../../../scss/colours/_diverging-blue-rust.scss?raw';
 import yellowBlue from '../../../scss/colours/_diverging-yellow-blue.scss?raw';
 import tealYellow from '../../../scss/colours/_diverging-teal-yellow.scss?raw';
+
+export const palettes = [
+  {
+    title: 'Blue–rust',
+    js: 'divergingBlueRust',
+    scheme: blueRust,
+    partial: '_diverging-blue-rust.scss',
+  },
+  {
+    title: 'Yellow–blue',
+    js: 'divergingYellowBlue',
+    scheme: yellowBlue,
+    partial: '_diverging-yellow-blue.scss',
+  },
+  {
+    title: 'Teal–yellow',
+    js: 'divergingTealYellow',
+    scheme: tealYellow,
+    partial: '_diverging-teal-yellow.scss',
+  },
+].map(({ scheme, ...p }) => ({
+  ...p,
+  body: extractCssColourVariables(scheme),
+}));
 
 <Meta title="Styles/Colours/Diverging" parameters={{ ...parameters }} />
 
@@ -14,21 +39,6 @@ Nine-step scales for values either side of a meaningful midpoint — change, dif
 
 Blue–rust and yellow–blue are the best-separated pairs the categorical colours allow. The blue arm is the same in both, as is the yellow arm in yellow–blue and teal–yellow.
 
-<CopyColourTable
-  title="Blue–rust"
-  js="divergingBlueRust"
-  body={extractCssColourVariables(blueRust)}
-  partial="_diverging-blue-rust.scss"
-/>
-<CopyColourTable
-  title="Yellow–blue"
-  js="divergingYellowBlue"
-  body={extractCssColourVariables(yellowBlue)}
-  partial="_diverging-yellow-blue.scss"
-/>
-<CopyColourTable
-  title="Teal–yellow"
-  js="divergingTealYellow"
-  body={extractCssColourVariables(tealYellow)}
-  partial="_diverging-teal-yellow.scss"
-/>
+<PaletteIndex palettes={palettes} />
+
+{palettes.map((p) => <CopyColourTable key={p.title} {...p} />)}

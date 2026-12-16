@@ -252,13 +252,13 @@ export function generateColoursMarkdown(data: ColoursData): string {
     '// Example: import the blue palette',
     "@use '@reuters-graphics/graphics-components/scss/colours/primary/blue';",
     '```\n',
-    'Then reference variables with `var(--blue-500)` etc.\n',
+    "Then reference variables with `var(--blue-500)` etc. Every palette is also exported as JS values from `@reuters-graphics/graphics-components/colours`, named after its file: `import { blue, sequentialRust, nord } from '@reuters-graphics/graphics-components/colours';`.\n",
   ];
 
   if (data.reutersGraphics.length > 0) {
     lines.push('## Reuters Graphics palettes\n');
     lines.push(
-      "The palette for charts and maps. `default` (categorical colours and greys) is included automatically. Every other palette below is its own file — import only the ones you use, e.g. `@use '@reuters-graphics/graphics-components/scss/colours/sequential-rust';`. The same values are exported as hex arrays, one named export per palette (`categorical`, `greys`, `sequentialRust`, `divergingBlueRust`, `mappingDw`, `usPolitics` and so on), e.g. `import { categorical, sequentialRust } from '@reuters-graphics/graphics-components/colours';`.\n"
+      "The palette for charts and maps. `default` (categorical colours and greys) is included automatically. Every other palette below is its own file — import only the ones you use, e.g. `@use '@reuters-graphics/graphics-components/scss/colours/sequential-rust';`. The same values are exported as hex arrays, one named export per palette (`categorical`, `greys`, `sequentialRust`, `divergingBlueRust` and so on), e.g. `import { categorical, sequentialRust } from '@reuters-graphics/graphics-components/colours';`.\n"
     );
     for (const family of data.reutersGraphics) {
       lines.push(`### ${family.name}\n`);
@@ -273,6 +273,9 @@ export function generateColoursMarkdown(data: ColoursData): string {
 
   if (data.primary.length > 0) {
     lines.push('## Primary palettes\n');
+    lines.push(
+      'In JS, each scale is an object keyed by step: `--blue-500` is `blue[500]`.\n'
+    );
     for (const family of data.primary) {
       lines.push(`### ${family.name}\n`);
       lines.push('| Variable | Value |');
@@ -287,7 +290,7 @@ export function generateColoursMarkdown(data: ColoursData): string {
   if (data.thematic.length > 0) {
     lines.push('## Thematic palettes\n');
     lines.push(
-      'Import thematic palettes to access branded colour tokens used by the `Theme` component.\n'
+      "Import thematic palettes for brand colours (used by the `Theme` component) and subject-specific Reuters Graphics colours, e.g. `@use '@reuters-graphics/graphics-components/scss/colours/thematic/maps';`. In JS they are objects keyed like their CSS names: `tr.darkOrange`, `nord.frost2`, `maps.fillLand`, `usPolitics.repWin`.\n"
     );
     for (const family of data.thematic) {
       lines.push(`### ${family.name}\n`);
