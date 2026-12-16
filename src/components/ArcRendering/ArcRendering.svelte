@@ -14,7 +14,8 @@
     /**
      * Whether to wrap the page in the reuters.com shell (site header,
      * navigation and footer). When `false`, the page renders without the
-     * shell — useful for standalone embeds or legacy graphics.
+     * shell — useful for legacy graphics that bring their own header and
+     * footer.
      * @default true
      */
     shell?: boolean;
@@ -62,7 +63,6 @@
   <!-- Inject Arc XP render-configuration metadata into the document head.
        The `script` tag is split to prevent Svelte from parsing it as a
        real script element during SSR. -->
-  <!-- svelte-ignore hydration_html_changed -->
   {@html `<${'script'} type="application/ld+json">${JSON.stringify(arcLdJson)}</script>`}
 </svelte:head>
 

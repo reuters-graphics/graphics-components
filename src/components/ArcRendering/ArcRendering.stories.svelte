@@ -21,7 +21,7 @@
     leaderboardAd: true,
   }}
 >
-  {#snippet children(args)}
+  {#snippet template(args)}
     <ArcRendering {...args}>
       <p>Page content rendered inside the reuters.com shell.</p>
     </ArcRendering>
