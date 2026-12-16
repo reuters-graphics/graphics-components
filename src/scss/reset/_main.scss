@@ -1,40 +1,42 @@
 @use '../mixins' as *;
-@forward 'normalize';
-@forward 'typography';
 
-*,
-*:before,
-*:after {
-  box-sizing: border-box;
-}
-
-body {
-  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
-
+// Applies to the Theme root
+@mixin root-styles {
   .theme {
-    ::selection {
-      background-color: $theme-colour-text-secondary;
-      color: $theme-colour-background;
-    }
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
   }
 }
 
-img,
-video {
-  display: block;
-}
+// Applies to elements inside Theme
+@mixin scoped-styles {
+  *,
+  *:before,
+  *:after {
+    box-sizing: border-box;
+  }
 
-img {
-  max-width: 100%;
-  @include fmy-6;
-}
+  ::selection {
+    background-color: $theme-colour-text-secondary;
+    color: $theme-colour-background;
+  }
 
-figure {
-  @include fmy-6;
-  @include fmx-auto;
-}
+  img,
+  video {
+    display: block;
+  }
 
-iframe:not([id^='google_ads_iframe_']) {
-  border: 0;
-  width: 100%;
+  img {
+    max-width: 100%;
+    @include fmy-6;
+  }
+
+  figure {
+    @include fmy-6;
+    @include fmx-auto;
+  }
+
+  iframe:not([id^='google_ads_iframe_']) {
+    border: 0;
+    width: 100%;
+  }
 }

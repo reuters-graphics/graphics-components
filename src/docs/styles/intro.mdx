@@ -19,3 +19,15 @@ Import the SCSS directly in your top-level component. (This is done for you in t
   import '@reuters-graphics/graphics-components/scss/main.scss';
 </script>
 ```
+
+### Where the styles apply
+
+The stylesheet only styles content inside the [Theme](?path=/docs/components-theming-theme--docs) component, so it's safe to use on pages where reuters.com renders its own header, footer and ads around your graphic.
+
+- The reset and the default styles for elements like `p`, `h2`, `a`, `ul` and `img` only apply inside `Theme`.
+- `Theme` also sets the base font, size and colour for everything inside it, so styles from the host page don't carry over.
+- Outside `Theme`, the stylesheet only sets `html { font-size: 100% }`, `body { margin: 0 }` and the font faces.
+
+Make sure everything you want styled is inside `Theme`. (The graphics kit does this for you.)
+
+The element styles don't add any specificity, so styles in your components or your `global.scss` file will override them without needing an ID or a more specific selector.
