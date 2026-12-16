@@ -1,4 +1,4 @@
-import type { Image, Layout } from './PhotoPack.svelte';
+import type { Image, Layout, PhotoPackWidth } from './PhotoPack.svelte';
 
 // Breakpoint constants for smart default layouts
 export const DESKTOP_BREAKPOINT = 1024;
@@ -42,8 +42,6 @@ export const generateSmartLayout = (
   };
 };
 
-type ContainerWidth = 'normal' | 'wide' | 'wider' | 'widest' | 'fluid';
-
 /**
  * Generates smart default layouts for desktop and tablet breakpoints.
  * Mobile (below TABLET_BREAKPOINT) automatically shows 1 image per row.
@@ -59,7 +57,7 @@ type ContainerWidth = 'normal' | 'wide' | 'wider' | 'widest' | 'fluid';
  */
 export const generateDefaultLayouts = (
   imageCount: number,
-  width: ContainerWidth
+  width: PhotoPackWidth
 ): Layout[] => {
   // Map container width to max images per row for desktop
   const desktopMaxPerRow =

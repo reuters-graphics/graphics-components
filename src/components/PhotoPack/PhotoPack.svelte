@@ -7,6 +7,7 @@
   import Block from '../Block/Block.svelte';
   import PaddingReset from '../PaddingReset/PaddingReset.svelte';
   import { Markdown } from '@reuters-graphics/svelte-markdown';
+  import type { ContainerWidth } from '../@types/global';
 
   // Utils
   import { groupRows, generateDefaultLayouts } from './utils';
@@ -24,7 +25,7 @@
     rows: number[];
   }
 
-  type ContainerWidth = 'normal' | 'wide' | 'wider' | 'widest' | 'fluid';
+  export type PhotoPackWidth = Exclude<ContainerWidth, 'narrower' | 'narrow'>;
 
   interface Props {
     /** Array of image objects */
@@ -38,11 +39,11 @@
     /** Add a class to target with SCSS. */
     class?: string;
     /** Width of the component within the text well: 'normal' | 'wide' | 'wider' | 'widest' | 'fluid' */
-    width: ContainerWidth;
+    width?: PhotoPackWidth;
     /** Set a different width for captions within the text well. For example, "normal" to keep captions inline with the rest of the text well.
      *
      *  Can't ever be wider than `width`: 'normal' | 'wide' | 'wider' | 'widest' | 'fluid' */
-    textWidth: ContainerWidth;
+    textWidth?: PhotoPackWidth;
   }
 
   const uid = $props.id();
