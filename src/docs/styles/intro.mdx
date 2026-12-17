@@ -19,3 +19,44 @@ Import the SCSS directly in your top-level component. (This is done for you in t
   import '@reuters-graphics/graphics-components/scss/main.scss';
 </script>
 ```
+
+### Where the styles apply
+
+The stylesheet only styles content inside the [Theme](?path=/docs/components-theming-theme--docs) component, so it's safe to use on pages where reuters.com renders its own header, footer and ads around your graphic.
+
+- The reset and the default styles for elements like `p`, `h2`, `a`, `ul` and `img` only apply inside `Theme`.
+- `Theme` also sets the base font, size and colour for everything inside it, so styles from the host page don't carry over.
+- Outside `Theme`, the stylesheet only sets `html { font-size: 100% }`, `body { margin: 0 }` and the font faces.
+
+Make sure everything you want styled is inside `Theme`. (The graphics kit does this for you.)
+
+### Writing your own styles
+
+To change theme values, such as colours, fonts and the type scale, use the [`theme` prop](?path=/docs/components-theming-theme--docs) on `Theme`. For everything else:
+
+- **Styles for one component** go in that component's `<style>` block. Svelte scopes them to the component, so they can't affect the rest of the page.
+- **Global styles** go in `global.scss`, inside a `:where(.reuters-graphics-theme)` block. Do not write bare selectors. Only page-level rules, such as the `body` background, go outside the block.
+
+```scss
+// global.scss
+@use '@reuters-graphics/graphics-components/scss/mixins' as mixins;
+
+body {
+  background-color: #fafafa;
+}
+
+:where(.reuters-graphics-theme) {
+  p {
+    line-height: 1.6;
+  }
+
+  .chart-note {
+    @include mixins.text-xs;
+    color: var(--theme-colour-text-secondary);
+  }
+}
+```
+
+Use the theme's variables and the [token](?path=/docs/styles-tokens-intro--docs) mixins rather than fixed values like `font-size: 14px`, so your styles follow the type scale and any changes to the theme.
+
+`:where()` adds no specificity, so your rules have the same weight as the default element styles and win because `global.scss` loads after `main.scss`. They still won't override components' own styles.

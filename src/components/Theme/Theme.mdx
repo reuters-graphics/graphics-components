@@ -45,6 +45,25 @@ Use the [theme builder](?path=/docs/components-theming-theme-builder--docs) to s
 </Theme>
 ```
 
+Always change theme values through the `theme` prop. Setting `--theme-*` variables on `.reuters-graphics-theme` or `.theme` in your SCSS won't work, because `Theme` sets its own values inline on that element.
+
+If you'd rather keep the values in your global SCSS, define your own CSS variables and point the `theme` prop at them:
+
+```scss
+// global.scss
+:root {
+  --story-accent: #0a6e8a;
+}
+```
+
+```svelte
+<Theme base="light" theme={{ colour: { accent: 'var(--story-accent)' } }}>
+  <!-- Page content -->
+</Theme>
+```
+
+Don't add styles to `.theme-client-override` in our projects. It's reserved for client sites that need to override the theme on their pages.
+
 > **Note:** The `Theme` component only styles child components or elements, so if you're changing the background colour of your page, make sure to also set the `background-color` on your `body` element in global SCSS.
 >
 > ```scss
@@ -53,6 +72,8 @@ Use the [theme builder](?path=/docs/components-theming-theme-builder--docs) to s
 >   background-color: #2e3440;
 > }
 > ```
+
+To change how elements or your own classes look, rather than the theme's values, see [writing your own styles](?path=/docs/styles-intro--docs).
 
 <Canvas of={ThemeStories.CustomTheme} />
 
