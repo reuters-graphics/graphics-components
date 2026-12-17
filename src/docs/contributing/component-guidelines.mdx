@@ -45,7 +45,10 @@ Here are a few examples:
 
 ```svelte
 <script lang="ts">
-  type ContainerWidth = 'normal' | 'wide' | 'wider' | 'widest' | 'fluid';
+  import type { ContainerWidth } from '../@types/global';
+
+  // Narrow a global type rather than redeclaring it
+  type PersonListWidth = Exclude<ContainerWidth, 'narrower' | 'narrow'>;
 
   interface Person {
     name: string;
@@ -56,7 +59,7 @@ Here are a few examples:
     /** Array of people */
     people: Person[];
     /** Optional width of the component within the text well. */
-    width?: ContainerWidth;
+    width?: PersonListWidth;
   }
 
   let { people, width = 'normal' }: Props = $props();
