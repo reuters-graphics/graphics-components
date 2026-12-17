@@ -35,7 +35,7 @@ Make sure everything you want styled is inside `Theme`. (The graphics kit does t
 To change theme values, such as colours, fonts and the type scale, use the [`theme` prop](?path=/docs/components-theming-theme--docs) on `Theme`. For everything else:
 
 - **Styles for one component** go in that component's `<style>` block. Svelte scopes them to the component, so they can't affect the rest of the page.
-- **Global styles** go in `global.scss`, inside a `:where(.reuters-graphics-theme)` block. Do not write bare selectors.  Only page-level rules, such as the `body` background, go outside the block.
+- **Global styles** go in `global.scss`, inside a `:where(.reuters-graphics-theme)` block. Do not write bare selectors. Only page-level rules, such as the `body` background, go outside the block.
 
 ```scss
 // global.scss
