@@ -1,0 +1,62 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { parameters } from '../../utils/docsPage.js';
+import CopyColourTable from '../../docs-components/CopyColourTable/Table.jsx';
+import { extractCssColourVariables } from '../../utils/parseCss';
+import scheme from '../../../scss/colours/_default.scss?raw';
+import trScheme from '../../../scss/colours/thematic/_tr.scss?raw';
+
+<Meta title="Styles/Colours/Default" parameters={{ ...parameters }} />
+
+export const rows = extractCssColourVariables(scheme);
+
+# Reuters Graphics palette
+
+The colours for charts and maps: six categorical colours and a grey ramp. They are included on every page that loads the library's main stylesheet, so no import is needed.
+
+## Categorical
+
+Use them in this order: rust, blue, teal, plum, green, yellow. Rust and blue are close in lightness, so label series directly rather than relying on a legend.
+
+<CopyColourTable
+  title="Categorical"
+  js="categorical"
+  body={rows.slice(0, 6)}
+  included
+  partial="_default.scss"
+/>
+
+## Greys
+
+For axes, gridlines, annotations and context series. `--gfx-black` is the darkest stop, not pure black. Grey `400` and `500` are also the Thomson Reuters secondary and primary text colours.
+
+<CopyColourTable
+  title="Greys"
+  js="greys"
+  body={rows.slice(6)}
+  alsoIn={trScheme}
+  notes={{ '#404040': 'Text primary', '#666666': 'Text secondary' }}
+  included
+  partial="_default.scss"
+/>
+
+## In JavaScript
+
+Each palette is its own import, shown above its table, so your bundle only carries the palettes you use.
+
+```javascript
+import {
+  categorical,
+  greys,
+  sequentialRust,
+  divergingBlueRust,
+} from '@reuters-graphics/graphics-components/colours';
+import { scaleOrdinal, scaleQuantize, scaleThreshold } from 'd3-scale';
+
+const colour = scaleOrdinal(categorical);
+const axis = greys[3];
+const choropleth = scaleQuantize([0, 100], sequentialRust);
+const change = scaleThreshold(
+  [-30, -20, -10, -2, 2, 10, 20, 30],
+  divergingBlueRust
+);
+```

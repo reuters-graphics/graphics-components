@@ -60,7 +60,16 @@ const preview: Preview = {
           [
             'Intro',
             'Colours',
-            ['Intro', 'Primary', 'Thematic', '*'],
+            [
+              'Intro',
+              'Default',
+              'Sequential',
+              'Diverging',
+              'Patterns',
+              'Primary',
+              'Thematic',
+              '*',
+            ],
             'Tokens',
             ['Intro', 'Typography', '*'],
           ],

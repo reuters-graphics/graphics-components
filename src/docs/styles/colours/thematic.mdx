@@ -1,24 +1,48 @@
 import { Meta } from '@storybook/addon-docs/blocks';
 import { parameters } from '../../utils/docsPage.js';
 import CopyColourTable from '../../docs-components/CopyColourTable/Table.jsx';
+import PaletteIndex from '../../docs-components/CopyColourTable/PaletteIndex.jsx';
 import { extractCssColourVariables } from '../../utils/parseCss';
-
+import mapsScheme from '../../../scss/colours/thematic/_maps.scss?raw';
+import usPoliticsScheme from '../../../scss/colours/thematic/_us-politics.scss?raw';
 import trScheme from '../../../scss/colours/thematic/_tr.scss?raw';
 import nordScheme from '../../../scss/colours/thematic/_nord.scss?raw';
+
+export const palettes = [
+  {
+    title: 'Maps',
+    js: 'maps',
+    scheme: mapsScheme,
+    partial: 'thematic/_maps.scss',
+  },
+  {
+    title: 'U.S. politics',
+    js: 'usPolitics',
+    scheme: usPoliticsScheme,
+    partial: 'thematic/_us-politics.scss',
+  },
+  {
+    title: 'Thomson Reuters',
+    js: 'tr',
+    scheme: trScheme,
+    partial: 'thematic/_tr.scss',
+    included: true,
+  },
+  {
+    title: 'Nord',
+    js: 'nord',
+    scheme: nordScheme,
+    partial: 'thematic/_nord.scss',
+  },
+].map(({ scheme, ...p }) => ({
+  ...p,
+  body: extractCssColourVariables(scheme),
+}));
 
 <Meta title="Styles/Colours/Thematic" parameters={{ ...parameters }} />
 
 # Thematic colours
 
-<CopyColourTable
-  title="Thomson Reuters"
-  body={extractCssColourVariables(trScheme)}
-  included
-  partial="thematic/_tr.scss"
-/>
+<PaletteIndex palettes={palettes} />
 
-<CopyColourTable
-  title="Nord"
-  body={extractCssColourVariables(nordScheme)}
-  partial="thematic/_nord.scss"
-/>
+{palettes.map((p) => <CopyColourTable key={p.title} {...p} />)}

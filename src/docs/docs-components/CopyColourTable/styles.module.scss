@@ -1,7 +1,60 @@
 $copyable: #0071a1;
 $header: #5e81ac;
 
+.index ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
+  gap: 12px 20px;
+  max-width: 600px;
+  margin: 1.5rem 0 2.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.index a {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: -4px;
+  padding: 4px;
+  border-radius: 8px;
+  color: #2e3438;
+  text-decoration: none;
+  @media (hover: hover) {
+    &:hover .indexName {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+}
+
+.indexName {
+  font-family: 'Nunito Sans', Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.strip {
+  display: flex;
+  height: 20px;
+  border-radius: 4px;
+  overflow: hidden;
+  outline: 1px solid oklch(0 0 0 / 0.1);
+  outline-offset: -1px;
+  span {
+    flex: 1;
+  }
+}
+
+.note {
+  font-family: 'Nunito Sans', Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #666;
+}
+
 .title {
+  scroll-margin-top: 1rem;
   font-size: 18px;
   color: #666;
   margin-bottom: 0;

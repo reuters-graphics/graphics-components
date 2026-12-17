@@ -394,7 +394,7 @@
       );
     }
 
-    const { label, color = 'var(--grey-200)' } = noData;
+    const { label, color = 'var(--gfx-grey-100)' } = noData;
 
     if (typeof label !== 'string' || label.trim() === '') {
       throw new Error(
