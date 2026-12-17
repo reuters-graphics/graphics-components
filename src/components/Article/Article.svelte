@@ -17,7 +17,9 @@
     wider: number;
   }
 
+  import { getContext } from 'svelte';
   import cssVariables from '../../actions/cssVariables/index';
+
   interface Props {
     /** Set to true for embeddables. */
     embedded?: boolean;
@@ -44,6 +46,15 @@
     children,
   }: Props = $props();
 
+  // Set by an ancestor `<ArcRendering>`. In the reuters.com shell, Arc
+  // renders the page's <main>, so we skip ours to avoid two. Decided from
+  // context alone so the server and the browser render the same markup.
+  const getRenderMode = getContext<(() => string) | undefined>(
+    'arcxp:renderMode'
+  );
+
+  let wrapInMain = $derived(getRenderMode?.() !== 'reuters');
+
   let columnWidthVars = $derived({
     'narrower-column-width': columnWidths.narrower + 'px',
     'narrow-column-width': columnWidths.narrow + 'px',
@@ -53,12 +64,22 @@
   });
 </script>
 
-<main id="main-content">
+{#if wrapInMain}
+  <!-- Default: render our own <main> landmark for the page. -->
+  <main id="main-content">
+    <article {id} class:embedded {role} use:cssVariables={columnWidthVars}>
+      <!-- Article content -->
+      {@render children?.()}
+    </article>
+  </main>
+{:else}
+  <!-- Inside the reuters.com Arc shell: the shell already renders <main>,
+       so we only emit the <article> to avoid nesting/duplicate landmarks. -->
   <article {id} class:embedded {role} use:cssVariables={columnWidthVars}>
     <!-- Article content -->
     {@render children?.()}
   </article>
-</main>
+{/if}
 
 <style lang="scss">
   article {

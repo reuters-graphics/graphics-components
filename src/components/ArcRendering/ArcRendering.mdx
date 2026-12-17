@@ -1,0 +1,67 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+import * as ArcRenderingStories from './ArcRendering.stories.svelte';
+
+<Meta of={ArcRenderingStories} />
+
+# ArcRendering
+
+The `ArcRendering` component configures how a page is rendered when published on reuters.com.
+
+It does two things:
+
+1. Sets a Svelte context (`arcxp:renderMode`) so descendant components can detect whether they are being rendered inside the reuters.com shell or standalone.
+2. Injects a JSON-LD `<script>` tag into the document `<head>` containing metadata that Arc XP uses to show the Reuters Header and Footer, paywall status and leaderboard ad.
+
+When `shell` is `true`, [Article](?path=/docs/components-page-layout-article--docs) skips its own `<main>` element, because the reuters.com shell already provides one.
+
+> **Note:** Don't use this component for embed pages.
+
+## Props
+
+- **`shell`** (`boolean`, default `true`) — When `true`, the page is wrapped in the reuters.com shell (site header, navigation and footer). Set to `false` for legacy graphics that bring their own header and footer.
+- **`paywall`** (`boolean`, default `false`) — When `true`, marks the page as paywalled (`isAccessibleForFree: false` in the JSON-LD).
+- **`leaderboardAd`** (`boolean`, default `true`) — When `false`, suppresses the leaderboard ad on the page.
+
+```svelte
+<script>
+  import { ArcRendering, Theme } from '@reuters-graphics/graphics-components';
+</script>
+
+<Theme base="light">
+  <ArcRendering shell={true} paywall={true} leaderboardAd={true}>
+    <!-- page content -->
+  </ArcRendering>
+</Theme>
+```
+
+## Using the legacy header and footer
+
+Inside the shell, reuters.com adds its own header and footer. To use the legacy furniture instead, set `shell` to `false` and add `SiteHeader` and `SiteFooter` to your page.
+
+```svelte
+<script>
+  import { page } from '$app/state';
+  import {
+    ArcRendering,
+    SiteFooter,
+    SiteHeader,
+    Theme,
+  } from '@reuters-graphics/graphics-components';
+  import { isReutersApp } from '$utils/env';
+</script>
+
+<Theme base="light">
+  {#if !isReutersApp(page.url)}
+    <SiteHeader />
+  {/if}
+
+  <ArcRendering shell={false} paywall={true} leaderboardAd={true}>
+    <!-- page content -->
+  </ArcRendering>
+
+  {#if !isReutersApp(page.url)}
+    <SiteFooter />
+  {/if}
+</Theme>
+```
