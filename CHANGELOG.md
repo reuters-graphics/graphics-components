@@ -1,5 +1,74 @@
 # @reuters-graphics/graphics-components
 
+## 5.0.0
+
+### Major Changes
+
+- 5478987: The old grey scale (`--grey-50` to `--grey-950`) is no longer included by default. The Reuters Graphics greys (`--gfx-*`) replace it. Swap each old variable for its closest match in lightness:
+
+  | Old                                      | New              |
+  | ---------------------------------------- | ---------------- |
+  | `--grey-50`, `--grey-100`                | `--gfx-white`    |
+  | `--grey-200`, `--grey-300`               | `--gfx-grey-100` |
+  | `--grey-400`                             | `--gfx-grey-200` |
+  | `--grey-500`, `--grey-600`               | `--gfx-grey-400` |
+  | `--grey-700`                             | `--gfx-grey-500` |
+  | `--grey-800`, `--grey-900`, `--grey-950` | `--gfx-black`    |
+
+  The new greys are neutral where the old ones were slightly blue. To keep the old values, import them: `@use '@reuters-graphics/graphics-components/scss/colours/primary/grey';`. `Legend`'s default no-data colour is now `--gfx-grey-100`.
+
+- 5fddb5e: `GraphicBlock` now wraps the graphic in a `<figure>`, with the title and description in a `<figcaption>`. The figure is named from the title, so screen readers announce it as a figure called by its title.
+
+  Breaking changes:
+
+  - The title is now `<div class="graphic-title h3">` instead of an `<h3>`. It looks the same, but it no longer appears in the page's heading outline, which fixes Lighthouse's heading-order warning.
+  - String `notes` are now wrapped in `<div class="graphic-notes">` instead of `<aside>`. Notes styles now target `.graphic-notes p`, so custom `notes` snippets that used `<aside>` should use `<div class="graphic-notes">` instead.
+  - The `ariaLabel` prop no longer defaults to `'chart'`. It's only applied when there's no `title`.
+
+  Update custom CSS that targets `.graphic h3` to `.graphic-title`, and `.graphic aside` to `.graphic-notes`.
+
+- 71c3909: `LanguageButton` is now a single link instead of a `<button>` nested inside an `<a>`, which is invalid HTML. Screen readers announce one link instead of a link and a button, and keyboard users get one tab stop instead of two. It looks the same; the container is 2px shorter because the stray gap from the nesting is gone.
+
+  Breaking: the `translate-button` id is now on the `<a>`. Custom CSS written as `button#translate-button` should use `#translate-button`.
+
+- b0adb41: Raise the `svelte` peer dependency to `^5.20.0`. Components now use `$props.id()` to generate ids that match between the server and the browser.
+
+### Minor Changes
+
+- a401def: Adds the Reuters Graphics colour palette. Categorical colours and greys (`--gfx-*`) are included by default. Every sequential ramp and diverging scale is a separate import from `scss/colours/`, e.g. `scss/colours/sequential-rust`. The map colours and the U.S. politics colours are thematic palettes, imported from `scss/colours/thematic/maps` and `scss/colours/thematic/us-politics`. The same values are exported from a new `colours` entry point, one named export per palette, e.g. `import { categorical, sequentialRust } from '@reuters-graphics/graphics-components/colours'`. The existing primary and thematic palettes are exported there too, so every colour has a JS import: primary scales as objects keyed by step (`blue[500]` for `--blue-500`), and thematic palettes keyed like their CSS names (`tr.darkOrange`, `nord.frost2`, `maps.fillLand`, `usPolitics.repWin`).
+
+  Also adds six map patterns — hatch, dots, cross-hatch, reverse hatch, sparse hatch and sparse dots — for marking a shape's status over its colour. Import them like a palette from `scss/colours/patterns`: each `--gfx-*-pattern` variable is a tiling image for HTML backgrounds. SVG shapes use the same names as `fill="url(#gfx-hatch-pattern)"`, after adding the definitions to the page once with the new `PatternDefs` component, or `patternDefs` from `colours` outside Svelte. Each pattern carries a grey and a white ink, so one pattern reads over light and dark fills. The Storybook colours intro also offers downloads of the palette for design tools: an Adobe swatch file (`.ase`), an Illustrator swatch library (`.ai`) with the colours and the patterns, and a QGIS style (`.xml`) and palette (`.gpl`).
+
+### Patch Changes
+
+- 1a89533: `BeforeAfter`'s slider is no longer nested inside a `<button>`, and it now has an accessible name (from `ariaLabel`) plus `aria-valuemin` and `aria-valuemax`. The caption wrapper is now a `div` instead of an `<aside>`. Default ids now come from `$props.id()`.
+
+  Visual change: the images no longer show the browser's default button border and padding, so they now fill the block width exactly.
+
+- c60828b: `Byline` wraps its byline and dateline in `<div class="article-metadata">` instead of `<aside>`. Authors and dates are core article metadata, and Firefox Reader View strips asides. Custom CSS targeting `.article-metadata` still works; selectors written as `aside.article-metadata` need updating.
+- bc80838: Redesign `LanguageButton` as a subtle text link instead of a filled button: sentence case, `text-secondary` text with a dotted underline, and `text-primary` on hover. It uses the theme's colour tokens, so it also works on dark themes.
+- 5194b36: `FeaturePhoto` now places its `<figcaption>` directly inside the `<figure>`, which makes the HTML valid, and names the figure from its caption instead of `aria-label="media"`.
+- c340d85: `Framer`'s resizer buttons, drag handle and home link now have accessible names, and the preview iframe has a `title`.
+- 425735e: `HeroHeadline` no longer passes `role="img"` to its image `GraphicBlock`, which hid the notes and ARIA description from screen readers. Its docs no longer pass `role="figure"`, since `GraphicBlock` now renders a `<figure>`.
+- 38f9c51: `InfoBox` and `FaqBox` now name their `<aside>` from their title, so screen reader users can find them in the landmarks list. `InfoBox` is only named when it has a `title` or `header`.
+
+  `FaqBox`'s title is now an `<h2>` instead of an `<h3>`, styled the same, so it no longer breaks the page's heading order when there's no `<h2>` above it.
+
+- 59665e5: `LanguageButton` no longer overrides its visible text with `aria-label="Toggle article language"`, so screen readers and voice control use the label readers see. The button also sets `lang` to the language of its label, so the translated label is pronounced correctly.
+- 3689eee: `Legend`'s title is now a styled `div` instead of an `<h3>`, so it no longer breaks the page's heading order, and its id comes from `$props.id()` instead of a slug of the title, so two legends with the same title no longer share an id. The inner scale containers no longer carry `aria-label` on plain `div`s.
+- 82ee5db: `PhotoPack` only links a photo to its caption with `aria-labelledby` when the photo has a caption, so uncaptioned photos no longer point at a missing id. Default ids now come from `$props.id()`, so they match between the server and the browser.
+- 5ae4211: `PhotoPack` derives its `width` and `textWidth` types from the global `ContainerWidth` instead of redeclaring them, and exports the result as `PhotoPackWidth`. Accepted values are unchanged: `'normal' | 'wide' | 'wider' | 'widest' | 'fluid'`. Both props are now optional, matching their existing `'normal'` defaults.
+- 6156a85: `SearchInput`'s clear control is now a real `<button>` named "Clear search". It no longer clears the search on every key release, so tabbing past it keeps the query.
+- f4e2cdb: `Table` fixes for screen readers:
+
+  - The filter `<select>` now has a label ("Filter {filterLabel}") and a unique id, so two filtered tables on one page no longer share `id="select--input"`.
+  - The table is named from its title. The title is now `<div class="table--header--title h3">` instead of an `<h3>`, so it looks the same but no longer breaks the page's heading order.
+  - The pagination counter no longer has an `aria-label` on a plain `div`; its visible "1-25 of …" text is read instead.
+
+- b0ab4c3: `TemperatureToggle`'s inactive unit now uses `--tr-medium-grey` (#666666) instead of `#999`, raising its contrast on white from 2.84:1 to 5.74:1.
+- 9f7f204: `ToolsHeader`'s logo link now has an accessible name, "Reuters Graphics home".
+- ef92798: `Video`'s play/pause control now has an accessible name that follows its state: "Play video", "Pause video" or "Replay video". The inner `role="figure"` is removed, since `GraphicBlock` now provides the figure.
+
 ## 4.18.0
 
 ### Minor Changes
