@@ -30,4 +30,33 @@ The stylesheet only styles content inside the [Theme](?path=/docs/components-the
 
 Make sure everything you want styled is inside `Theme`. (The graphics kit does this for you.)
 
-The element styles don't add any specificity, so styles in your components or your `global.scss` file will override them without needing an ID or a more specific selector.
+### Writing your own styles
+
+To change theme values, such as colours, fonts and the type scale, use the [`theme` prop](?path=/docs/components-theming-theme--docs) on `Theme`. For everything else:
+
+- **Styles for one component** go in that component's `<style>` block. Svelte scopes them to the component, so they can't affect the rest of the page.
+- **Global styles** go in `global.scss`, inside a `:where(.reuters-graphics-theme)` block. Do not write bare selectors.  Only page-level rules, such as the `body` background, go outside the block.
+
+```scss
+// global.scss
+@use '@reuters-graphics/graphics-components/scss/mixins' as mixins;
+
+body {
+  background-color: #fafafa;
+}
+
+:where(.reuters-graphics-theme) {
+  p {
+    line-height: 1.6;
+  }
+
+  .chart-note {
+    @include mixins.text-xs;
+    color: var(--theme-colour-text-secondary);
+  }
+}
+```
+
+Use the theme's variables and the [token](?path=/docs/styles-tokens-intro--docs) mixins rather than fixed values like `font-size: 14px`, so your styles follow the type scale and any changes to the theme.
+
+`:where()` adds no specificity, so your rules have the same weight as the default element styles and win because `global.scss` loads after `main.scss`. They still won't override components' own styles.

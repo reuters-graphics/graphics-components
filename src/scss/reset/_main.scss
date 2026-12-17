@@ -1,8 +1,8 @@
 @use '../mixins' as *;
 
-// Applies to the Theme root
+// Applies to Theme's inner div
 @mixin root-styles {
-  .theme {
+  .theme-client-override {
     -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
   }
 }

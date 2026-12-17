@@ -50,7 +50,11 @@
   );
 </script>
 
-<div class="theme" style={cssVariables} style:display="contents">
+<div
+  class="theme reuters-graphics-theme"
+  style={cssVariables}
+  style:display="contents"
+>
   <!-- Clients can override the theme above by attaching custom properties to this element. -->
   <div class="theme-client-override" style="display: contents;">
     <!-- Themed content -->

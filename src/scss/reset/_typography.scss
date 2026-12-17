@@ -1,13 +1,15 @@
 @use '../mixins' as *;
 
-// Applies to the page and the Theme root
+// Applies to the page and Theme's inner div
 @mixin root-styles {
   html {
     font-size: 100%;
   }
 
   // Theme acts as the app's body, so host page styles don't inherit in.
-  .theme {
+  // Set on the inner div, below any client overrides of the --theme-*
+  // vars, so those overrides reach plain text as well as styled elements.
+  .theme-client-override {
     font-size: calc(0.9 * var(--theme-font-size-base));
     color: var(--theme-colour-text-primary);
     @include font-sans;

@@ -32,13 +32,24 @@ describe('main.scss', () => {
 
     const leaks = topLevelSelectors(css).filter(
       (selector) =>
-        !/^(\.|:where\(\.theme\)|:root\b|@font-face|@media|html$|body$)/.test(
+        !/^(\.|:where\(\.reuters-graphics-theme\)|:root\b|@font-face|@media|html$|body$)/.test(
           selector
         )
     );
 
     expect(leaks).toEqual([]);
     expect(css).toMatch(/^body \{\n {2}margin: 0;/m);
-    expect(css).toMatch(/^:where\(\.theme\) p \{/m);
+    expect(css).toMatch(/^:where\(\.reuters-graphics-theme\) p \{/m);
+  });
+
+  it('sets base text styles below client overrides, not on .theme', () => {
+    const { css } = sass.compile(mainScss);
+    const selectors = topLevelSelectors(css);
+
+    expect(selectors).not.toContain('.theme');
+    expect(selectors).not.toContain(':where(.theme)');
+    expect(css).toMatch(
+      /^\.theme-client-override \{[^}]*color: var\(--theme-colour-text-primary\)/m
+    );
   });
 });

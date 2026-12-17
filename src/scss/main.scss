@@ -19,14 +19,15 @@
 // Colour palette
 @use 'colours/main' as colours;
 
-// Root styles: html, body and the Theme root itself
+// Root styles: html, body and Theme's base text styles
 @include normalize.root-styles;
 @include reset.root-styles;
 @include typography.root-styles;
 
 // Element styles, scoped to Theme so they don't touch the host page.
+// Namespaced so a project's own `.theme` class doesn't pull them in.
 // :where() adds no specificity, so component and client styles still win.
-:where(.theme) {
+:where(.reuters-graphics-theme) {
   @include normalize.scoped-styles;
   @include reset.scoped-styles;
   @include typography.scoped-styles;
